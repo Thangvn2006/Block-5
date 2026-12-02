@@ -13,14 +13,26 @@ function App() {
     setIsOnline((prevStatus) => !prevStatus);
   };
 
-  const handleToggleFollow = (friendId) => {
-    setFriendList((prevFriends) =>
-      prevFriends.map((friend) =>
-        friend.id === friendId
-          ? { ...friend, isFollowing: !friend.isFollowing }
-          : friend
-      )
+  const handleToggleFollow = async (friendId) => {
+    const updatedFriends = friendList.map((friend) =>
+      friend.id === friendId
+        ? { ...friend, isFollowing: !friend.isFollowing }
+        : friend
     );
+
+    setFriendList(updatedFriends);
+
+    try {
+      await fetch("/api/friends", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updatedFriends),
+      });
+    } catch (error) {
+      console.error("Failed to update friends.js:", error);
+    }
   };
 
   return (

@@ -3,15 +3,7 @@ function FriendItem({ friend, onToggleFollow }) {
 
   return (
     <div className="friend-item">
-      <p>
-        <strong>Name:</strong> {name}
-      </p>
-      <p>
-        <strong>Age:</strong> {age}
-      </p>
-      <p>
-        <strong>Address:</strong> {address}
-      </p>
+      {name} - {age} - {address}
       <button type="button" onClick={() => onToggleFollow(id)}>
         {isFollowing ? "Unfollow" : "Follow"}
       </button>

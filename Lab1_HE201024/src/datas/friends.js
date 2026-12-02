@@ -11,7 +11,7 @@ const friends = [
     name: "Tran Hoang Nam",
     age: 21,
     address: "Hai Phong",
-    isFollowing: true,
+    isFollowing: false,
   },
   {
     id: 3,
@@ -25,7 +25,7 @@ const friends = [
     name: "Pham Duc Long",
     age: 22,
     address: "Hai Phong",
-    isFollowing: true,
+    isFollowing: false,
   },
   {
     id: 5,
