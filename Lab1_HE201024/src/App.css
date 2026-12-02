@@ -1,0 +1,104 @@
+.profile-card {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #333333;
+}
+
+.student-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-status {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-size: 11px;
+}
+
+.student-header-info h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.student-header-info p {
+  margin: 2px 0;
+}
+
+.student-info h3,
+.friends-section h3 {
+  margin: 14px 0 8px;
+  font-size: 18.72px;
+  font-weight: 700;
+}
+
+.student-info p,
+.friend-item p {
+  margin: 6px 0;
+}
+
+.muted-text {
+  color: #888888;
+}
+
+.hobby-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 6px 0 12px;
+  padding-left: 12px;
+}
+
+.hobby-list li {
+  margin: 0;
+}
+
+.status-line {
+  padding-left: 12px;
+}
+
+.friends-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #cccccc;
+}
+
+.friend-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.friend-item:last-child {
+  border-bottom: none;
+}
+
+.profile-card button {
+  padding: 4px 12px;
+  margin-top: 6px;
+  cursor: pointer;
+  border-radius: 2px;
+  border: 1px solid #767676;
+  background-color: #efefef;
+  color: #000000;
+  font-size: 14px;
+}
