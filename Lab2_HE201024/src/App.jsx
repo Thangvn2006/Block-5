@@ -8,14 +8,26 @@ import MyTickets from "./components/MyTickets";
 import Footer from "./components/Footer";
 
 function App() {
-  const [movieList, setMovieList] = useState(moviesData);
-  const [purchasedTickets, setPurchasedTickets] = useState([]);
-  const [totalTickets, setTotalTickets] = useState(0);
+  const [movieList, setMovieList] = useState(() => {
+    const savedMovies = localStorage.getItem("movieList");
+    return savedMovies ? JSON.parse(savedMovies) : moviesData;
+  });
+  const [purchasedTickets, setPurchasedTickets] = useState(() => {
+    const savedTickets = localStorage.getItem("purchasedTickets");
+    return savedTickets ? JSON.parse(savedTickets) : [];
+  });
+  const [totalTickets, setTotalTickets] = useState(() => {
+    const savedTotal = localStorage.getItem("totalTickets");
+    return savedTotal ? JSON.parse(savedTotal) : 0;
+  });
   const [selectedFilter, setSelectedFilter] = useState("All");
 
   useEffect(() => {
+    localStorage.setItem("movieList", JSON.stringify(movieList));
+    localStorage.setItem("purchasedTickets", JSON.stringify(purchasedTickets));
+    localStorage.setItem("totalTickets", JSON.stringify(totalTickets));
     document.title = `My Tickets(${totalTickets}) - Ngo Bach Thang CINEMA`;
-  }, [totalTickets]);
+  }, [movieList, purchasedTickets, totalTickets]);
 
   const handleBuyTicket = (movieId) => {
     const selectedMovie = movieList.find((movie) => movie.id === movieId);

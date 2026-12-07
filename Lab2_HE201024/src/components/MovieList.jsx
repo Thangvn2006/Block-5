@@ -14,7 +14,7 @@ function MovieList({ movies, selectedFilter, onBuyTicket }) {
       {movies.length === 0 ? (
         <Alert variant="info">No movies found in this category.</Alert>
       ) : (
-        <Row xs={1} sm={2} lg={3} className="g-4">
+        <Row xs={1} sm={2} lg={2} className="g-4">
           {movies.map((movie) => (
             <Col key={movie.id}>
               <MovieCard movie={movie} onBuyTicket={onBuyTicket} />

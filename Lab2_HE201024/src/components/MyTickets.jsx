@@ -1,4 +1,4 @@
-import { Alert, Container, Table } from "react-bootstrap";
+import { Container, Table } from "react-bootstrap";
 import { FaTicketAlt } from "react-icons/fa";
 
 function MyTickets({ purchasedTickets, totalTickets }) {
@@ -10,14 +10,12 @@ function MyTickets({ purchasedTickets, totalTickets }) {
   return (
     <Container id="my-tickets" className="my-5">
       <h3>
-        <FaTicketAlt className="me-2 text-primary" />
+        <FaTicketAlt/>
         My Tickets
       </h3>
 
       {purchasedTickets.length === 0 ? (
-        <Alert variant="secondary" className="mt-3">
-          You have not purchased any tickets yet.
-        </Alert>
+        <></>
       ) : (
         <Table striped bordered hover responsive className="mt-3 bg-white">
           <thead>
