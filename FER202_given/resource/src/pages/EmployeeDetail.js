@@ -73,9 +73,11 @@ function EmployeeDetail() {
     return (
       <Container className="pb-5">
         <Alert variant="danger">{error || "Employee not found."}</Alert>
-        <Button as={Link} to="/" variant="secondary">
-          Back to List
-        </Button>
+        <div className="text-end">
+          <Button as={Link} to="/" variant="secondary">
+            Quay lại danh sách
+          </Button>
+        </div>
       </Container>
     );
   }
@@ -157,9 +159,9 @@ function EmployeeDetail() {
             </div>
           )}
 
-          <div className="text-start">
+          <div className="text-end">
             <Button as={Link} to="/" variant="secondary">
-              Back to List
+              Quay lại danh sách
             </Button>
           </div>
         </Card.Body>
